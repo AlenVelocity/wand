@@ -148,9 +148,9 @@
           <li>
             <h3>Install it</h3>
             <p>
-              On Windows, run the installer. It is not code-signed, so SmartScreen will stop it: choose More info, then Run anyway. On a Mac, drag Wand
-              to Applications and open it. It is not notarised, so the first time macOS will refuse: open System Settings, then Privacy &amp; Security, and
-              choose Open Anyway. Allow Bluetooth when asked, and Accessibility, which lets it press keys and move the cursor.
+              On Windows, run the installer. It is not code-signed, so SmartScreen will stop it: choose More info, then Run anyway. On a Mac, paste the
+              command below into Terminal; it installs Wand without the macOS warning. Allow Bluetooth when asked, and Accessibility, which lets it press
+              keys and move the cursor.
             </p>
           </li>
           <li>
@@ -163,6 +163,15 @@
           </li>
         </ol>
         <div class="needs">
+          <p><b>On a Mac,</b> paste this into Terminal:</p>
+          <div class="command">
+            <code>curl -fsSL https://wand.alen.is/install.sh | sh</code>
+            <button type="button" aria-label="Copy the install command">Copy</button>
+          </div>
+          <p>
+            <b>Or the disk image.</b> Drag Wand to Applications and open it. It is not notarised, so the first time macOS will refuse: open System
+            Settings, then Privacy &amp; Security, and choose Open Anyway.
+          </p>
           <p><b>You need</b> a Switch 2 Joy-Con, Bluetooth, and Windows 11 or macOS 11 or later.</p>
           <p>
             <b>Tested with</b> one right-hand Joy-Con 2, on Windows 11 and on an Apple silicon MacBook Pro. The left one, the Pro Controller 2 and Intel
