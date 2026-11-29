@@ -146,7 +146,13 @@ Wand lives in the menu bar and has no Dock icon. It needs two permissions, both 
 
 macOS ties Accessibility to the app's signature. The build is signed ad hoc, which changes with every build, so after installing a new build the old entry in the Accessibility list no longer counts, even with its switch on. Clear Wand's entries with `tccutil reset Accessibility app.wand.desktop`, start Wand and allow it again. A Developer ID or a self-signed certificate (`bundle.macOS.signingIdentity` in `tauri.macos.conf.json`) keeps the permission across updates.
 
-A downloaded copy that is not notarised is held back by Gatekeeper: open it once from System Settings > Privacy & Security > Open Anyway.
+The quickest install is from Terminal. It downloads the latest release, copies Wand.app into /Applications (or ~/Applications if that is not writable) and opens it:
+
+```sh
+curl -fsSL https://wand.alen.is/install.sh | sh
+```
+
+The script is [`site/public/install.sh`](site/public/install.sh). A disk image downloaded in a browser is held back by Gatekeeper because Wand is not notarised; one downloaded with curl is not, because curl does not mark the file as downloaded. If you use the disk image, open Wand once from System Settings > Privacy & Security > Open Anyway.
 
 Differences from Windows:
 

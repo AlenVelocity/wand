@@ -31,6 +31,24 @@ if (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2) {
   }
 }
 
+// The Mac install command copies with one press. Without clipboard access
+// it is still there to select by hand.
+for (const box of document.querySelectorAll<HTMLElement>('.command')) {
+  const button = box.querySelector('button') as HTMLButtonElement;
+  const text = (box.querySelector('code') as HTMLElement).textContent ?? '';
+  let reset = 0;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      return;
+    }
+    button.textContent = 'Copied';
+    clearTimeout(reset);
+    reset = window.setTimeout(() => (button.textContent = 'Copy'), 1600);
+  });
+}
+
 // ------------------------------------------------------------ gesture list
 
 const SVG = 'http://www.w3.org/2000/svg';

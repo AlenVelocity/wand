@@ -529,6 +529,7 @@ footer::before {
 
 .needs {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   max-width: 44em;
   margin-top: clamp(36px, 6vh, 64px);
@@ -539,6 +540,50 @@ footer::before {
 .needs b {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* The Mac install command: one line to paste into Terminal. */
+.command {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-bottom: 8px;
+  padding-left: 18px;
+  background: var(--lift);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+}
+
+.command code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding-block: 14px;
+  color: var(--ink);
+  font: 400 14px/1.4 var(--mono);
+  white-space: nowrap;
+  user-select: all;
+  -webkit-user-select: all;
+  scrollbar-width: none;
+}
+
+.command button {
+  flex: none;
+  min-width: 80px;
+  height: 48px;
+  padding: 0 18px;
+  background: none;
+  border: 0;
+  color: var(--coral);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.command button:active {
+  transform: scale(0.97);
 }
 
 .links {
